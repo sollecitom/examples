@@ -2,8 +2,8 @@
 # libraries
 kotlin = "2.4.21"
 sollecitom-gradle-plugins = "1.0.51"
-sollecitom-swissknife = "1.0.69"
-sollecitom-pillar = "1.0.45"
+sollecitom-swissknife = "1.0.70"
+sollecitom-pillar = "1.0.46"
 # plugins
 palantir-git-plugin = "5.1.0"
 
