@@ -1,11 +1,11 @@
 [versions]
 # libraries
 kotlin = "2.4.21"
-sollecitom-gradle-plugins = "1.0.52"
-sollecitom-swissknife = "1.0.71"
-sollecitom-pillar = "1.0.47"
+sollecitom-gradle-plugins = "1.0.53"
+sollecitom-swissknife = "1.0.72"
+sollecitom-pillar = "1.0.48"
 # plugins
-palantir-git-plugin = "5.1.0"
+palantir-git-plugin = "5.2.0"
 
 [libraries]
 sollecitom-gradle-plugins-base = { module = "sollecitom.gradle-plugins:base", version.ref = "sollecitom-gradle-plugins" }
