@@ -1,8 +1,17 @@
 plugins {
-    id("sollecitom.kotlin-library-conventions")
+    id("sollecitom.kotlin-test-support-conventions")
 }
 
 dependencies {
+    testImplementation(libs.swissknife.core.domain)
+    testImplementation(libs.swissknife.core.utils)
+    testImplementation(libs.swissknife.core.test.utils)
+    testImplementation(libs.swissknife.test.utils)
+    testImplementation(libs.swissknife.messaging.domain)
+    testImplementation(libs.swissknife.messaging.test.utils)
+    testImplementation(libs.swissknife.protected.value.domain)
+    testImplementation(libs.swissknife.pulsar.utils)
+    testImplementation(libs.swissknife.avro.serialization.utils)
     testImplementation(libs.swissknife.ddd.domain)
     testImplementation(libs.swissknife.correlation.core.domain)
     testImplementation(libs.swissknife.logging.standard.slf4j.configuration)

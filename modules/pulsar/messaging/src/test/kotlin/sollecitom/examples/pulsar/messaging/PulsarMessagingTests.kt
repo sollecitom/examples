@@ -1,6 +1,7 @@
 package sollecitom.examples.pulsar.messaging
 
 import assertk.assertThat
+import assertk.assertions.isEqualTo
 import sollecitom.examples.pulsar.messaging.transaction.Transaction
 import sollecitom.examples.pulsar.messaging.transaction.TransactionEvent
 import sollecitom.examples.pulsar.messaging.transaction.andThenProcessed
@@ -62,8 +63,10 @@ class PulsarMessagingTests : MessagingTestSpecification, CoreDataGenerator by Co
 
     override val cryptographicOperations = CryptographicOperations.bouncyCastle(random = secureRandom)
     private val pulsar = newPulsarContainer()
-    private val pulsarClient by lazy { pulsar.client() }
-    private val pulsarAdmin by lazy { pulsar.admin() }
+    private val client = lazy { pulsar.client() }
+    private val pulsarClient by client
+    private val admin = lazy { pulsar.admin() }
+    private val pulsarAdmin by admin
     override val timeout: Duration get() = 30.seconds
     private val key = newAesKey(variant = AES.Variant.AES_256)
     private val factory = ProtectedValueFactory.aes256WithGCM { key }
@@ -72,7 +75,36 @@ class PulsarMessagingTests : MessagingTestSpecification, CoreDataGenerator by Co
     fun beforeAll() = pulsar.start()
 
     @AfterAll
-    fun afterAll() = pulsar.stop()
+    fun afterAll() {
+        try {
+            if (client.isInitialized()) pulsarClient.close()
+        } finally {
+            try {
+                if (admin.isInitialized()) pulsarAdmin.close()
+            } finally {
+                pulsar.stop()
+            }
+        }
+    }
+
+    @Test
+    fun `a reopened subscription redelivers only the unacknowledged message`() = test(timeout = timeout) {
+        val topic = newTopic()
+        val subscription = newId().stringValue
+        newMessageProducer(topic).use { producer ->
+            producer.produce(outboundMessage(key = "key", value = "first"))
+            producer.produce(outboundMessage(key = "key", value = "second"))
+        }
+        newMessageConsumer(setOf(topic), subscription).use { consumer ->
+            consumer.receive().acknowledge()
+            assertThat(consumer.receive().value).isEqualTo("second")
+        }
+        newMessageConsumer(setOf(topic), subscription).use { consumer ->
+            val redelivery = consumer.receive()
+            assertThat(redelivery.value).isEqualTo("second")
+            redelivery.acknowledge()
+        }
+    }
 
     @Test
     fun `sending and receiving a message in Avro`() = test(timeout = timeout) {
@@ -84,18 +116,21 @@ class PulsarMessagingTests : MessagingTestSpecification, CoreDataGenerator by Co
         val cardAuthWasRequested = cardAuthWasRequested(protectedCreditCardNumber)
         val cardAuthWasProcessed = cardAuthWasRequested.andThenProcessed()
         val tradeOrderWasRequested = tradeOrderWasRequested()
-        val consumer = newMessageConsumer(serde = Transaction.avroSerde, topic = topic)
-        val producer = newMessageProducer(serde = Transaction.avroSerde, topic = topic)
         val outboundMessages = listOf(
             outboundMessage(key = "a key", value = cardAuthWasRequested),
             outboundMessage(key = "a key", value = cardAuthWasProcessed),
             outboundMessage(key = "a key", value = tradeOrderWasRequested)
         )
 
-        outboundMessages.forEach { producer.produce(message = it) }
-        val receivedMessages = consumer.messages.take(3).toList()
+        newMessageConsumer(serde = Transaction.avroSerde, topic = topic).use { consumer ->
+            newMessageProducer(serde = Transaction.avroSerde, topic = topic).use { producer ->
+                outboundMessages.forEach { producer.produce(message = it) }
+                val receivedMessages = consumer.messages.take(3).toList()
 
-        receivedMessages.forEachIndexed { index, receivedMessage -> assertThat(receivedMessage).matches(outboundMessages[index]) }
+                receivedMessages.forEachIndexed { index, receivedMessage -> assertThat(receivedMessage).matches(outboundMessages[index]) }
+                receivedMessages.forEach { it.acknowledge() }
+            }
+        }
     }
 
     @Test
@@ -112,17 +147,20 @@ class PulsarMessagingTests : MessagingTestSpecification, CoreDataGenerator by Co
         val event1 = cardAuthWasRequested.asEvent(invocationContext)
         val event2 = cardAuthWasProcessed.asEvent(invocationContext, parentEvent = event1.reference, originatingEvent = event1.reference)
         val event3 = tradeOrderWasRequested.asEvent(invocationContext)
-        val consumer = newMessageConsumer(serde = TransactionEvent.avroSerde, topic = topic)
-        val producer = newMessageProducer(serde = TransactionEvent.avroSerde, topic = topic)
         val outboundMessages = listOf(event1, event2, event3).map(TransactionEvent.messageConverter::toOutboundMessage)
 
-        outboundMessages.forEach { producer.produce(message = it) }
-        val receivedMessages = consumer.messages.take(3).toList()
+        newMessageConsumer(serde = TransactionEvent.avroSerde, topic = topic).use { consumer ->
+            newMessageProducer(serde = TransactionEvent.avroSerde, topic = topic).use { producer ->
+                outboundMessages.forEach { producer.produce(message = it) }
+                val receivedMessages = consumer.messages.take(3).toList()
 
-        receivedMessages.forEachIndexed { index, receivedMessage -> assertThat(receivedMessage).matches(outboundMessages[index]) }
-        assertThat(receivedMessages[1].value).descendsFrom(receivedMessages[0].value)
-        assertThat(receivedMessages[1].value).originatesFrom(receivedMessages[0].value)
-        assertThat(receivedMessages[2].value).isOriginating()
+                receivedMessages.forEachIndexed { index, receivedMessage -> assertThat(receivedMessage).matches(outboundMessages[index]) }
+                assertThat(receivedMessages[1].value).descendsFrom(receivedMessages[0].value)
+                assertThat(receivedMessages[1].value).originatesFrom(receivedMessages[0].value)
+                assertThat(receivedMessages[2].value).isOriginating()
+                receivedMessages.forEach { it.acknowledge() }
+            }
+        }
     }
 
     override fun newTopic(tenant: Name, namespaceName: Name, namespace: Topic.Namespace, name: Name, persistent: Boolean): Topic = Topic.of(persistent, namespace, name).also { pulsarAdmin.ensureTopicExists(topic = it, isAllowAutoUpdateSchema = true) }

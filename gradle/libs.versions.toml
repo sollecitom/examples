@@ -1,13 +1,22 @@
 [versions]
 # libraries
 kotlin = "2.5.0"
-sollecitom-gradle-plugins = "1.0.58"
-sollecitom-swissknife = "1.0.81"
-sollecitom-pillar = "1.0.57"
+sollecitom-gradle-plugins = "1.0.59"
+sollecitom-swissknife = "1.0.82"
+sollecitom-pillar = "1.0.59"
 # plugins
 palantir-git-plugin = "5.2.0"
 
 [libraries]
+swissknife-avro-serialization-utils = { module = "sollecitom.swissknife:avro-serialization-utils", version.ref = "sollecitom-swissknife" }
+swissknife-pulsar-utils = { module = "sollecitom.swissknife:pulsar-utils", version.ref = "sollecitom-swissknife" }
+swissknife-protected-value-domain = { module = "sollecitom.swissknife:protected-value-domain", version.ref = "sollecitom-swissknife" }
+swissknife-messaging-test-utils = { module = "sollecitom.swissknife:messaging-test-utils", version.ref = "sollecitom-swissknife" }
+swissknife-messaging-domain = { module = "sollecitom.swissknife:messaging-domain", version.ref = "sollecitom-swissknife" }
+swissknife-test-utils = { module = "sollecitom.swissknife:test-utils", version.ref = "sollecitom-swissknife" }
+swissknife-core-test-utils = { module = "sollecitom.swissknife:core-test-utils", version.ref = "sollecitom-swissknife" }
+swissknife-core-utils = { module = "sollecitom.swissknife:core-utils", version.ref = "sollecitom-swissknife" }
+swissknife-core-domain = { module = "sollecitom.swissknife:core-domain", version.ref = "sollecitom-swissknife" }
 sollecitom-gradle-plugins-base = { module = "sollecitom.gradle-plugins:base", version.ref = "sollecitom-gradle-plugins" }
 sollecitom-gradle-plugins-kotlin-jvm = { module = "sollecitom.gradle-plugins:kotlin-jvm", version.ref = "sollecitom-gradle-plugins" }
 swissknife-pulsar-avro-utils = { module = "sollecitom.swissknife:pulsar-avro-utils", version.ref = "sollecitom-swissknife" }

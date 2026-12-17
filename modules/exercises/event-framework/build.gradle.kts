@@ -1,11 +1,14 @@
 plugins {
-    id("sollecitom.kotlin-library-conventions")
+    id("sollecitom.kotlin-test-support-conventions")
 }
 
 dependencies {
-    implementation(libs.swissknife.ddd.domain)
-    implementation(libs.swissknife.correlation.core.domain)
-    implementation(libs.swissknife.logging.standard.slf4j.configuration)
+    testImplementation(libs.swissknife.core.utils)
+    testImplementation(libs.swissknife.core.test.utils)
+    testImplementation(libs.swissknife.test.utils)
+    testImplementation(libs.swissknife.ddd.domain)
+    testImplementation(libs.swissknife.correlation.core.domain)
+    testImplementation(libs.swissknife.logging.standard.slf4j.configuration)
 
 //    implementation(libs.swissknife.protected.value.factory.aes)
 //    implementation(libs.swissknife.cryptography.implementation.bouncy.castle)
