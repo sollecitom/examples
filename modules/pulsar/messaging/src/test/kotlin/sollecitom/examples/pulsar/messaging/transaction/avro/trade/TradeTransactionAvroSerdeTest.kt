@@ -2,7 +2,7 @@ package sollecitom.examples.pulsar.messaging.transaction.avro.trade
 
 import sollecitom.libs.pillar.avro.serialization.test.utils.AcmeAvroSerdeTestSpecification
 import sollecitom.libs.swissknife.core.test.utils.testProvider
-import sollecitom.libs.swissknife.core.utils.CoreDataGenerator
+import sollecitom.libs.swissknife.core.utils.Generators
 import sollecitom.examples.pulsar.messaging.transaction.Transaction.TradeTransaction
 import sollecitom.examples.pulsar.messaging.transaction.Transaction.TradeTransaction.TradeOrderWasRequested
 import org.junit.jupiter.api.TestInstance
@@ -11,7 +11,7 @@ import java.math.BigDecimal
 
 
 @TestInstance(PER_CLASS)
-private class TradeTransactionAvroSerdeTest : AcmeAvroSerdeTestSpecification<TradeTransaction>, CoreDataGenerator by CoreDataGenerator.testProvider {
+private class TradeTransactionAvroSerdeTest : AcmeAvroSerdeTestSpecification<TradeTransaction>, Generators by Generators.testProvider {
 
     override val avroSerde = TradeTransaction.avroSerde
 

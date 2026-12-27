@@ -3,7 +3,7 @@ package sollecitom.examples.pulsar.messaging.transaction.avro
 import sollecitom.libs.pillar.avro.serialization.test.utils.AcmeAvroSerdeTestSpecification
 import sollecitom.libs.swissknife.core.domain.text.Name
 import sollecitom.libs.swissknife.core.test.utils.testProvider
-import sollecitom.libs.swissknife.core.utils.CoreDataGenerator
+import sollecitom.libs.swissknife.core.utils.Generators
 import sollecitom.libs.swissknife.correlation.core.domain.context.InvocationContext
 import sollecitom.libs.swissknife.correlation.core.test.utils.context.create
 import sollecitom.libs.swissknife.cryptography.domain.factory.CryptographicOperations
@@ -24,7 +24,7 @@ import org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS
 import java.math.BigDecimal
 
 @TestInstance(PER_CLASS)
-private class TransactionEventAvroSerdeTests : AcmeAvroSerdeTestSpecification<TransactionEvent>, CoreDataGenerator by CoreDataGenerator.testProvider, CryptographicKeyGenerator {
+private class TransactionEventAvroSerdeTests : AcmeAvroSerdeTestSpecification<TransactionEvent>, Generators by Generators.testProvider, CryptographicKeyGenerator {
 
     override val cryptographicOperations = CryptographicOperations.bouncyCastle(random = secureRandom)
     override val avroSerde = TransactionEvent.avroSerde

@@ -6,11 +6,11 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS
 import sollecitom.libs.swissknife.core.test.utils.testProvider
-import sollecitom.libs.swissknife.core.utils.CoreDataGenerator
+import sollecitom.libs.swissknife.core.utils.Generators
 import kotlin.reflect.KClass
 
 @TestInstance(PER_CLASS)
-private class EventFrameworkExampleTests : CoreDataGenerator by CoreDataGenerator.testProvider {
+private class EventFrameworkExampleTests : Generators by Generators.testProvider {
 
     @Test
     suspend fun `publishing events to an event stream for the same key`() {

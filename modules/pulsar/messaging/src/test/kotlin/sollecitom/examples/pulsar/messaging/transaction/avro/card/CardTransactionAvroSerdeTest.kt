@@ -4,7 +4,7 @@ import sollecitom.libs.pillar.avro.serialization.test.utils.AcmeAvroSerdeTestSpe
 import java.math.BigDecimal
 import sollecitom.libs.swissknife.core.domain.text.Name
 import sollecitom.libs.swissknife.core.test.utils.testProvider
-import sollecitom.libs.swissknife.core.utils.CoreDataGenerator
+import sollecitom.libs.swissknife.core.utils.Generators
 import sollecitom.libs.swissknife.cryptography.domain.factory.CryptographicOperations
 import sollecitom.libs.swissknife.cryptography.domain.key.generator.CryptographicKeyGenerator
 import sollecitom.libs.swissknife.cryptography.domain.key.generator.newAesKey
@@ -21,7 +21,7 @@ import org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS
 
 
 @TestInstance(PER_CLASS)
-private class CardTransactionAvroRecordSerdeTest : AcmeAvroSerdeTestSpecification<CardTransaction>, CoreDataGenerator by CoreDataGenerator.testProvider, CryptographicKeyGenerator {
+private class CardTransactionAvroRecordSerdeTest : AcmeAvroSerdeTestSpecification<CardTransaction>, Generators by Generators.testProvider, CryptographicKeyGenerator {
 
     override val cryptographicOperations = CryptographicOperations.bouncyCastle(random = secureRandom)
     override val avroSerde = CardTransaction.avroSerde

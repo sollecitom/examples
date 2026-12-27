@@ -9,7 +9,7 @@ import sollecitom.examples.pulsar.messaging.transaction.avro.avroSerde
 import sollecitom.libs.swissknife.avro.serialization.utils.AvroSerde
 import sollecitom.libs.swissknife.core.domain.text.Name
 import sollecitom.libs.swissknife.core.test.utils.testProvider
-import sollecitom.libs.swissknife.core.utils.CoreDataGenerator
+import sollecitom.libs.swissknife.core.utils.Generators
 import sollecitom.libs.swissknife.correlation.core.domain.context.InvocationContext
 import sollecitom.libs.swissknife.correlation.core.test.utils.context.authenticated
 import sollecitom.libs.swissknife.cryptography.domain.factory.CryptographicOperations
@@ -55,7 +55,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 @TestInstance(PER_CLASS)
-class PulsarMessagingTests : MessagingTestSpecification, CoreDataGenerator by CoreDataGenerator.testProvider, CryptographicKeyGenerator {
+class PulsarMessagingTests : MessagingTestSpecification, Generators by Generators.testProvider, CryptographicKeyGenerator {
 
     init {
         configureLogging(defaultMinimumLoggingLevel = LoggingLevel.INFO)

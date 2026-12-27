@@ -10,11 +10,11 @@ import org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS
 import sollecitom.examples.exercises.rpg.DungeonsAndDragons.Attribute
 import sollecitom.examples.exercises.rpg.DungeonsAndDragons.Attribute.*
 import sollecitom.libs.swissknife.core.test.utils.testProvider
-import sollecitom.libs.swissknife.core.utils.CoreDataGenerator
+import sollecitom.libs.swissknife.core.utils.Generators
 import sollecitom.libs.swissknife.test.utils.execution.utils.test
 
 @TestInstance(PER_CLASS)
-private class RolePlayingGamesTests : CoreDataGenerator by CoreDataGenerator.testProvider {
+private class RolePlayingGamesTests : Generators by Generators.testProvider {
 
     // Tests To-Do List
     // skill checks
