@@ -20,7 +20,7 @@ import sollecitom.libs.swissknife.cryptography.implementation.bouncycastle.bounc
 import sollecitom.libs.swissknife.ddd.test.utils.descendsFrom
 import sollecitom.libs.swissknife.ddd.test.utils.isOriginating
 import sollecitom.libs.swissknife.ddd.test.utils.originatesFrom
-import sollecitom.libs.swissknife.logger.core.LoggingLevel
+import sollecitom.libs.swissknife.configuration.domain.Environment
 import sollecitom.libs.swissknife.logging.standard.configuration.configureLogging
 import sollecitom.libs.swissknife.messaging.domain.message.consumer.MessageConsumer
 import sollecitom.libs.swissknife.messaging.domain.message.consumer.messages
@@ -58,7 +58,7 @@ import kotlin.time.Duration.Companion.seconds
 class PulsarMessagingTests : MessagingTestSpecification, Generators by Generators.testProvider, CryptographicKeyGenerator {
 
     init {
-        configureLogging(defaultMinimumLoggingLevel = LoggingLevel.INFO)
+        configureLogging(environment = Environment.EMPTY)
     }
 
     override val cryptographicOperations = CryptographicOperations.bouncyCastle(random = secureRandom)
