@@ -4,8 +4,6 @@ kotlin = "2.5.0"
 sollecitom-gradle-plugins = "1.0.62"
 sollecitom-swissknife = "1.0.101"
 sollecitom-pillar = "1.0.68"
-# plugins
-palantir-git-plugin = "5.2.0"
 
 [libraries]
 swissknife-avro-serialization-utils = { module = "sollecitom.swissknife:avro-serialization-utils", version.ref = "sollecitom-swissknife" }
@@ -43,7 +41,6 @@ pillar-protected-value-domain = { module = "sollecitom.pillar:protected-value-do
 pillar-protected-value-messaging-serialization-avro = { module = "sollecitom.pillar:protected-value-messaging-serialization-avro", version.ref = "sollecitom-pillar" }
 
 [plugins]
-com-palantir-git-version = { id = "com.palantir.git-version", version.ref = "palantir-git-plugin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 sollecitom-aggregate-test-metrics-conventions = { id = "sollecitom.aggregate-test-metrics-conventions", version.ref = "sollecitom-gradle-plugins" }
 sollecitom-dependency-update-conventions = { id = "sollecitom.dependency-update-conventions", version.ref = "sollecitom-gradle-plugins" }
