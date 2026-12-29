@@ -22,7 +22,7 @@ just rebuild
 
 ```
 
-### Upgrade the Gradle wrapper to the latest available version
+### Upgrade the Gradle wrapper to the newest release published for at least seven days
 
 ```bash
 just update-gradle
