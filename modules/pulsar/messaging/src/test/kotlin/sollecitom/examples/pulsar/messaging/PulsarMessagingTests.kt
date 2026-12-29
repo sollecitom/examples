@@ -163,7 +163,7 @@ class PulsarMessagingTests : MessagingTestSpecification, Generators by Generator
         }
     }
 
-    override fun newTopic(tenant: Name, namespaceName: Name, namespace: Topic.Namespace, name: Name, persistent: Boolean): Topic = Topic.of(persistent, namespace, name).also { pulsarAdmin.ensureTopicExists(topic = it, isAllowAutoUpdateSchema = true) }
+    override fun newTopic(tenant: Name, namespaceName: Name, namespace: Topic.Namespace, name: Name, kind: Topic.Kind): Topic = Topic.of(kind, namespace, name).also { pulsarAdmin.ensureTopicExists(topic = it, isAllowAutoUpdateSchema = true) }
 
     override fun newMessageProducer(topic: Topic, name: String): MessageProducer<String> = pulsarClient.newMessageProducer(name.let(::Name), topic, unbatchedProducer(Schema.STRING))
 
