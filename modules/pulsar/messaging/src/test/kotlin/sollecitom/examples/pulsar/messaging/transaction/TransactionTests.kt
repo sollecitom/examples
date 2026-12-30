@@ -4,12 +4,12 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import sollecitom.examples.pulsar.messaging.transaction.Transaction.TradeTransaction.TradeOrderWasRequested
 import sollecitom.libs.swissknife.core.domain.identity.StringId
+import sollecitom.libs.swissknife.kotlin.failure.policy.catchingFailures
 import sollecitom.libs.swissknife.test.utils.assertions.failedThrowing
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS
 import java.math.BigDecimal
-import sollecitom.libs.swissknife.kotlin.failure.policy.catchingFailures
 
 @TestInstance(PER_CLASS)
 class TransactionTests {
