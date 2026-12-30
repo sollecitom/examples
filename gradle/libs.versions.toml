@@ -1,9 +1,9 @@
 [versions]
 # libraries
 kotlin = "2.5.0"
-sollecitom-gradle-plugins = "1.0.70"
-sollecitom-swissknife = "1.0.110"
-sollecitom-pillar = "1.0.74"
+sollecitom-gradle-plugins = "1.0.72"
+sollecitom-swissknife = "1.0.112"
+sollecitom-pillar = "1.0.75"
 
 [libraries]
 swissknife-avro-serialization-utils = { module = "sollecitom.swissknife:avro-serialization-utils", version.ref = "sollecitom-swissknife" }
