@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS
 import java.math.BigDecimal
+import sollecitom.libs.swissknife.kotlin.failure.policy.catchingFailures
 
 @TestInstance(PER_CLASS)
 class TransactionTests {
@@ -25,7 +26,7 @@ class TransactionTests {
     @Test
     fun `money amounts that would lose precision are rejected`() {
 
-        val result = runCatching { TradeOrderWasRequested(id = StringId("order-1"), quantity = 1, assetId = "ACME", pricePerShare = BigDecimal("1.234"), tag = "trade") }
+        val result = catchingFailures { TradeOrderWasRequested(id = StringId("order-1"), quantity = 1, assetId = "ACME", pricePerShare = BigDecimal("1.234"), tag = "trade") }
 
         assertThat(result).failedThrowing<ArithmeticException>()
     }
