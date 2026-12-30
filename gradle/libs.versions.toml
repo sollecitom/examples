@@ -1,7 +1,7 @@
 [versions]
 # libraries
 kotlin = "2.5.0"
-sollecitom-gradle-plugins = "1.0.69"
+sollecitom-gradle-plugins = "1.0.70"
 sollecitom-swissknife = "1.0.110"
 sollecitom-pillar = "1.0.74"
 
