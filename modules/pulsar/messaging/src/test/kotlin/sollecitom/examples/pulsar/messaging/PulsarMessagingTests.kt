@@ -32,19 +32,20 @@ import sollecitom.libs.swissknife.messaging.test.utils.message.outboundMessage
 import sollecitom.libs.swissknife.messaging.test.utils.topic.create
 import sollecitom.libs.swissknife.protected_value.domain.ProtectedValueFactory
 import sollecitom.libs.swissknife.protected_value.implementation.bouncy_castle.aes256WithGCM
+import sollecitom.libs.swissknife.core.domain.identity.InstanceInfo
 import sollecitom.libs.swissknife.pulsar.avro.serialization.asPulsarSchema
 import sollecitom.libs.swissknife.pulsar.test.utils.ensureTopicExists
 import sollecitom.libs.swissknife.pulsar.messaging.adapter.newMessageConsumer
 import sollecitom.libs.swissknife.pulsar.messaging.adapter.newMessageProducer
-import sollecitom.libs.swissknife.pulsar.messaging.adapter.topics
+import sollecitom.libs.swissknife.pulsar.avro.utils.newMessageConsumer
 import sollecitom.libs.swissknife.pulsar.test.utils.admin
 import sollecitom.libs.swissknife.pulsar.test.utils.client
 import sollecitom.libs.swissknife.pulsar.test.utils.newPulsarContainer
 import sollecitom.libs.swissknife.test.utils.execution.utils.test
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
-import org.apache.pulsar.client.api.Schema
-import org.apache.pulsar.client.api.SubscriptionInitialPosition
+import kotlinx.coroutines.runBlocking
+import org.apache.pulsar.client.api.v5.schema.Schema
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
@@ -165,15 +166,13 @@ class PulsarMessagingTests : MessagingTestSpecification, Generators by Generator
 
     override fun newTopic(tenant: Name, namespaceName: Name, namespace: Topic.Namespace, name: Name, kind: Topic.Kind): Topic = Topic.of(kind, namespace, name).also { pulsarAdmin.ensureTopicExists(topic = it, isAllowAutoUpdateSchema = true) }
 
-    override fun newMessageProducer(topic: Topic, name: String): MessageProducer<String> = pulsarClient.newMessageProducer(name.let(::Name), topic, unbatchedProducer(Schema.STRING))
+    // Producers take swissknife's defaults (no batching, no chunking, ZLIB); consumers start from the earliest message, by the same defaults, and receive only once started.
+    override fun newMessageProducer(topic: Topic, name: String): MessageProducer<String> = pulsarClient.newMessageProducer(name.let(::Name), topic, Schema.string())
 
-    override fun newMessageConsumer(topics: Set<Topic>, subscriptionName: String, name: String): MessageConsumer<String> = pulsarClient.newMessageConsumer(topics) { pulsarClient.newConsumer(Schema.STRING).topics(it).subscriptionName(subscriptionName).subscriptionInitialPosition(SubscriptionInitialPosition.Earliest).consumerName(name) }
+    override fun newMessageConsumer(topics: Set<Topic>, subscriptionName: String, name: String): MessageConsumer<String> = pulsarClient.newMessageConsumer(topics, consumerName = name.let(::Name), subscriptionName = subscriptionName.let(::Name), schema = Schema.string()).also { runBlocking { it.start() } }
 
-    private fun <VALUE : Any> newMessageProducer(serde: AvroSerde<VALUE>, topic: Topic, name: String = newId().stringValue): MessageProducer<VALUE> = pulsarClient.newMessageProducer(name.let(::Name), topic, unbatchedProducer(serde.asPulsarSchema()))
+    private fun <VALUE : Any> newMessageProducer(serde: AvroSerde<VALUE>, topic: Topic, name: String = newId().stringValue): MessageProducer<VALUE> = pulsarClient.newMessageProducer(name.let(::Name), topic, serde.asPulsarSchema())
 
-    private fun <VALUE : Any> newMessageConsumer(serde: AvroSerde<VALUE>, topics: Set<Topic>, subscriptionName: String = newId().stringValue, name: String = newId().stringValue): MessageConsumer<VALUE> = pulsarClient.newMessageConsumer(topics) { pulsarClient.newConsumer(serde.asPulsarSchema()).topics(it).subscriptionName(subscriptionName).subscriptionInitialPosition(SubscriptionInitialPosition.Earliest).consumerName(name) }
-
-    private fun <VALUE : Any> newMessageConsumer(serde: AvroSerde<VALUE>, topic: Topic, subscriptionName: String = newId().stringValue, name: String = newId().stringValue): MessageConsumer<VALUE> = newMessageConsumer(serde, setOf(topic), subscriptionName, name)
-
-    private fun <VALUE> unbatchedProducer(schema: Schema<VALUE>) = pulsarClient.newProducer(schema).enableBatching(false)
+    // Decodes each value with its writer's schema and resolves it to the serde's, so a value written by an older or newer schema version still reads.
+    private fun <VALUE : Any> newMessageConsumer(serde: AvroSerde<VALUE>, topic: Topic, subscriptionName: String = newId().stringValue, name: String = newId().stringValue): MessageConsumer<VALUE> = pulsarClient.newMessageConsumer(serde = serde, topic = topic, instanceInfo = InstanceInfo(nodeName = name.let(::Name), groupName = subscriptionName.let(::Name))).also { runBlocking { it.start() } }
 }
