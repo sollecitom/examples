@@ -11,7 +11,6 @@ import sollecitom.examples.exercises.rpg.DungeonsAndDragons.Attribute
 import sollecitom.examples.exercises.rpg.DungeonsAndDragons.Attribute.*
 import sollecitom.libs.swissknife.core.test.utils.testProvider
 import sollecitom.libs.swissknife.core.utils.Generators
-import sollecitom.libs.swissknife.test.utils.execution.utils.test
 
 @TestInstance(PER_CLASS)
 private class RolePlayingGamesTests : Generators by Generators.testProvider {
@@ -23,7 +22,7 @@ private class RolePlayingGamesTests : Generators by Generators.testProvider {
     inner class DungeonsAndDragonsTests {
 
         @Test
-        fun `a player knocks a door down`() = testWithGame(DungeonsAndDragons) {
+        suspend fun `a player knocks a door down`() = testWithGame(DungeonsAndDragons) {
 
             val challenge = newKnockDoorDownChallenge(difficultyClass = 13)
             val player = newPlayer(strength = 14)
@@ -35,7 +34,7 @@ private class RolePlayingGamesTests : Generators by Generators.testProvider {
         }
 
         @Test
-        fun `a player fails to knock a door down`() = testWithGame(DungeonsAndDragons) {
+        suspend fun `a player fails to knock a door down`() = testWithGame(DungeonsAndDragons) {
 
             val challenge = newKnockDoorDownChallenge(difficultyClass = 13)
             val player = newPlayer(strength = 14)
@@ -47,7 +46,7 @@ private class RolePlayingGamesTests : Generators by Generators.testProvider {
         }
 
         @Test
-        fun `a weak player fails to knock a door down`() = testWithGame(DungeonsAndDragons) {
+        suspend fun `a weak player fails to knock a door down`() = testWithGame(DungeonsAndDragons) {
 
             val challenge = newKnockDoorDownChallenge(difficultyClass = 13)
             val player = newPlayer(strength = 9)
@@ -59,7 +58,7 @@ private class RolePlayingGamesTests : Generators by Generators.testProvider {
         }
 
         @Test
-        fun `a player critically succeeds in knocking a door down`() = testWithGame(DungeonsAndDragons) {
+        suspend fun `a player critically succeeds in knocking a door down`() = testWithGame(DungeonsAndDragons) {
 
             val challenge = newKnockDoorDownChallenge(difficultyClass = 35)
             val player = newPlayer(strength = 14)
@@ -71,7 +70,7 @@ private class RolePlayingGamesTests : Generators by Generators.testProvider {
         }
 
         @Test
-        fun `a player fumbles in knocking a door down`() = testWithGame(DungeonsAndDragons) {
+        suspend fun `a player fumbles in knocking a door down`() = testWithGame(DungeonsAndDragons) {
 
             val challenge = newKnockDoorDownChallenge(difficultyClass = 5)
             val player = newPlayer(strength = 20)
@@ -83,7 +82,7 @@ private class RolePlayingGamesTests : Generators by Generators.testProvider {
         }
 
         @Test
-        fun `a player knocks a door down with help from a magical item`() = testWithGame(DungeonsAndDragons) {
+        suspend fun `a player knocks a door down with help from a magical item`() = testWithGame(DungeonsAndDragons) {
 
             val challenge = newKnockDoorDownChallenge(difficultyClass = 23)
             val giantStrengthGauntlets = newStrengthEnhancingMagicalItem(bonus = 6)
@@ -140,7 +139,7 @@ private class RolePlayingGamesTests : Generators by Generators.testProvider {
         }
     }
 
-    private fun <GAME : Any> testWithGame(game: GAME, action: suspend GAME.() -> Unit) = test {
+    private suspend fun <GAME : Any> testWithGame(game: GAME, action: suspend GAME.() -> Unit) {
 
         with(game) {
             action()

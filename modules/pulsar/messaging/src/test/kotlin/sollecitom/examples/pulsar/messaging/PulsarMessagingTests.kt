@@ -41,7 +41,7 @@ import sollecitom.libs.swissknife.pulsar.avro.utils.newMessageConsumer
 import sollecitom.libs.swissknife.pulsar.test.utils.admin
 import sollecitom.libs.swissknife.pulsar.test.utils.client
 import sollecitom.libs.swissknife.pulsar.test.utils.newPulsarContainer
-import sollecitom.libs.swissknife.test.utils.execution.utils.test
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -89,7 +89,7 @@ class PulsarMessagingTests : MessagingTestSpecification, Generators by Generator
     }
 
     @Test
-    fun `a reopened subscription redelivers only the unacknowledged message`() = test(timeout = timeout) {
+    suspend fun `a reopened subscription redelivers only the unacknowledged message`(): Unit = withTimeout(timeout) {
         val topic = newTopic()
         val subscription = newId().stringValue
         newMessageProducer(topic).use { producer ->
@@ -108,7 +108,7 @@ class PulsarMessagingTests : MessagingTestSpecification, Generators by Generator
     }
 
     @Test
-    fun `sending and receiving a message in Avro`() = test(timeout = timeout) {
+    suspend fun `sending and receiving a message in Avro`(): Unit = withTimeout(timeout) {
 
         val topic = newTopic()
         val clearTextCreditCardNumber = "1234 1234 5678 123498"
@@ -135,7 +135,7 @@ class PulsarMessagingTests : MessagingTestSpecification, Generators by Generator
     }
 
     @Test
-    fun `sending and receiving events in Avro with a message converter`() = test(timeout = timeout) {
+    suspend fun `sending and receiving events in Avro with a message converter`(): Unit = withTimeout(timeout) {
 
         val topic = newTopic()
         val clearTextCreditCardNumber = "1234 1234 5678 123498"
