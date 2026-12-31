@@ -4,7 +4,7 @@ A playground to test various things, before spinning them out as separate reposi
 
 ## Requirements
 
-1. A JDK to run Gradle. The build compiles with the Java toolchain the workspace's Gradle conventions set (Java 25 as of December 2026), which Gradle downloads if it's missing.
+1. The JDK version in `gradle/gradle-daemon-jvm.properties`: Gradle runs on it, and the workspace's Gradle conventions compile and test on it. Gradle never downloads it; the workspace installs it (`just ensure-workspace-requirements`).
 
 ## How to
 
